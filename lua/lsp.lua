@@ -40,6 +40,14 @@ vim.lsp.config("nil_ls", {
 	},
 })
 
+vim.lsp.config("tinymist", {
+	settings = {
+		formatterMode = "typstyle", -- bundled in tinymist, used by format-on-save below
+		exportPdf = "onType", -- autocompile PDF next to the .typ ("onSave" / "never")
+		semanticTokens = "disable", -- treesitter already highlights typst
+	},
+})
+
 -- Enable servers (must be in PATH via nix)
 vim.lsp.enable({
 	"bashls",
@@ -48,7 +56,7 @@ vim.lsp.enable({
 	"nil_ls",
 	"pyright",
 	"terraformls",
-	"typst_lsp",
+	"tinymist",
 })
 
 vim.diagnostic.config({

@@ -30,7 +30,7 @@ cheatsheets/
 
 ## LSP Servers (via Nix)
 
-bashls, gopls, lua_ls, nil_ls, pyright, terraformls, typst_lsp
+bashls, gopls, lua_ls, nil_ls, pyright, terraformls, tinymist
 
 ## Quick Reference
 
