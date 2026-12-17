@@ -1,46 +1,23 @@
-# Neovim Config
+# Gremlin's simplified config
 
 ## Structure
 
+Keeping it simple for my very stupid self.
+
 ```
+colors/
+  oksolar.lua
 init.lua
-lua/
-  settings.lua    -- editor options
-  plugins.lua     -- lazy.nvim plugins
-  mappings.lua    -- keybindings
-  lsp.lua         -- LSP, completion, format-on-save
-cheatsheets/
-  keymaps.md      -- full keymap reference
-  find-and-replace.md  -- :s and search patterns
+nvim-pack-lock.json
 ```
+
 
 ## Plugins
 
-- black-metal-theme-neovim (colorscheme)
-- nvim-treesitter
-- snacks.nvim (picker, explorer, lazygit, gitbrowse, notifier)
-- gitsigns.nvim (hunk signs, staging, blame)
-- diffview.nvim (side-by-side diff, file history)
-- nvim-lspconfig (native completion, format-on-save)
-- render-markdown.nvim
-- undotree
-- which-key.nvim
-- nvim-autopairs
-- nvim-colorizer.lua
+Managed with [`vim.pack`](https://neovim.io/doc/user/pack.html#vim.pack);
 
-## LSP Servers (via Nix)
-
-bashls, gopls, lua_ls, nil_ls, pyright, terraformls, tinymist
-
-## Quick Reference
-
-Leader: `<Space>` — see `cheatsheets/keymaps.md` for the full reference.
-
-### Completion (native, auto-triggered)
-
-| Key | Action |
-|-----|--------|
-| `<C-n>` | Next item |
-| `<C-p>` | Previous item |
-| `<C-y>` | Accept |
-| `<C-e>` | Dismiss |
+- [snacks.nvim](https://github.com/folke/snacks.nvim): fuzzy picker (files, buffers, grep, symbols, diagnostics)
+- [which-key.nvim](https://github.com/folke/which-key.nvim): key-hint popup
+- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig): language server settings
+- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter): grammars, installed on first use per file type
+- [mini.base16](https://github.com/nvim-mini/mini.base16): builds the OKSolar colorscheme in `colors/oksolar.lua`
