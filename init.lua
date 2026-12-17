@@ -15,6 +15,7 @@ vim.o.winborder = "rounded"
 vim.o.completeopt = "menuone,noselect,fuzzy,popup"
 vim.o.autocomplete = true
 vim.o.complete = ".,o"
+vim.o.list = true
 
 -- Plugins
 vim.pack.add({
