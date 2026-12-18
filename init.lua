@@ -27,6 +27,7 @@ vim.pack.add({
   "https://github.com/folke/which-key.nvim",
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/nvim-mini/mini.base16",
+  "https://github.com/maxmx03/solarized.nvim",
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 
@@ -40,7 +41,38 @@ require("snacks").setup({
 require("which-key").setup()
 
 -- Colorscheme
-vim.cmd.colorscheme("oksolar")
+require('solarized').setup({
+  on_colors = function()
+    return {
+      base03 = '#002d38',
+      base02 = '#093946',
+      base01 = '#5b7279',
+      base00 = '#657377',
+      base0 = '#98a8a8',
+      base1 = '#8faaab',
+      base2 = '#f1e9d2',
+      base3 = '#fbf7ef',
+      yellow = '#ac8300',
+      orange = '#d56500',
+      red = '#f23749',
+      magenta = '#dd459d',
+      violet = '#7d80d1',
+      blue = '#2b90d8',
+      cyan = '#259d94',
+      green = '#819500',
+    }
+  end,
+  on_highlights = function(colors)
+    local gutter = colors.base02
+    return {
+      LineNr       = { fg = colors.base01, bg = gutter },
+      CursorLineNr = { fg = colors.yellow, bg = gutter, bold = true },
+      SignColumn   = { bg = gutter },
+      FoldColumn   = { fg = colors.base01, bg = gutter },
+    }
+  end,
+})
+vim.cmd.colorscheme('solarized')
 
 -- Treesitter
 local ts = require("nvim-treesitter")
