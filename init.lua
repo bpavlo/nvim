@@ -20,6 +20,7 @@ vim.o.cursorline = true
 vim.o.cursorlineopt = 'number'
 vim.o.signcolumn = 'yes'
 vim.o.statuscolumn = '%s%=%l '
+vim.o.colorcolumn = "80"
 
 -- Plugins
 vim.pack.add({
@@ -139,3 +140,9 @@ vim.keymap.set("n", "<leader>s", function() Snacks.picker.lsp_symbols() end, { d
 vim.keymap.set("n", "<leader>d", function() Snacks.picker.diagnostics() end, { desc = "Diagnostics" })
 vim.keymap.set("n", "<leader>k", function() Snacks.picker.keymaps() end, { desc = "Search keymaps" })
 vim.keymap.set("n", "<leader>u", "<cmd>Undotree<cr>", { desc = "Undotree" })
+
+-- Markdown
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "markdown", "text", "typst" },
+  command = "setlocal wrap linebreak smoothscroll",
+})
