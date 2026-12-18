@@ -15,7 +15,11 @@ vim.o.winborder = "rounded"
 vim.o.completeopt = "menuone,noselect,fuzzy,popup"
 vim.o.autocomplete = true
 vim.o.complete = ".,o"
-vim.o.list = true
+vim.o.list = false
+vim.o.cursorline = true
+vim.o.cursorlineopt = 'number'
+vim.o.signcolumn = 'yes'
+vim.o.statuscolumn = '%s%=%l '
 
 -- Plugins
 vim.pack.add({
